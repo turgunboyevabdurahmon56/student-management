@@ -105,11 +105,10 @@ TEMPLATES = {
 }
 app.jinja_loader = DictLoader(TEMPLATES)
 
-
 @app.errorhandler(PyMongoError)
 def db_error(error):
+    app.logger.error("MongoDB xatosi: %s", error)
     return render_template("error.html"), 500
-
 
 def read_form():
     f = request.form
